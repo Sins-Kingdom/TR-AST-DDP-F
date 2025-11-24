@@ -1094,10 +1094,14 @@ void optionAuthor() {
     // Author info lines
     const char* authors[] = {
         "Program by:",
-        "Jonathan Firnand Firdaus (672025031)",
-        "Gesang Utomo (672025035)",
-        "Dava Rafael Nugraha (672025038)",
-        "Nicholas Karsono (672025039)"
+        "NAMA : Jonathan Firnand Firdaus",
+        "NIM  : 672025031",
+        "NAMA : Gesang Utomo",
+        "NIM  : 672025035",
+        "NAMA : Dava Rafael Nugraha",
+        "NIM  : 672025038",
+        "NAMA : Nicholas Karsono",
+        "NIM  : 672025039"
     };
     int num_lines = sizeof(authors) / sizeof(authors[0]);
 
