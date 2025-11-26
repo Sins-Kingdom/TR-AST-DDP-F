@@ -631,46 +631,34 @@ void tampilkanDaftarBarang() {
     int table_y = 3;
     
     // Header
-    gotoxy(table_x, table_y);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("=");
-    printf("+");
-    
+    gotoxy(table_x, table_y );
+    printf("======================= GROSIR STDIO.H =======================\n");
     gotoxy(table_x, table_y + 1);
-    printf("|");
-    int header_padding = (table_width - 2 - strlen("GROSIR STDIO.H")) / 2;
-    for (int i = 0; i < header_padding; i++) printf(" ");
-    printf("GROSIR STDIO.H");
-    for (int i = 0; i < table_width - 2 - header_padding - strlen("GROSIR STDIO.H"); i++) printf(" ");
-    printf("|");
-    
+    printf("| No | NAMA BARANG                           |  HARGA BARANG |\n");
     gotoxy(table_x, table_y + 2);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("=");
-    printf("+");
-    
+    printf("--------------------------------------------------------------\n");
     // Kolom header
-    gotoxy(table_x, table_y + 3);
-    printf("| No | Nama Barang               | Harga         |");
     
-    gotoxy(table_x, table_y + 4);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("-");
-    printf("+");
+   
     
     // Data barang
     for (int i = 0; i < MAX_BARANG; i++) {
-        gotoxy(table_x, table_y + 5 + i);
-        printf("| %-2d | %-24s | Rp. %-9.0f |",
+        gotoxy(table_x, table_y + 3 + i);
+        printf("| %-2d | %-37s | Rp. %-9.0f |",
                daftar_barang[i].kode,
                daftar_barang[i].nama,
                daftar_barang[i].harga);
-    }
     
-    gotoxy(table_x, table_y + 5 + MAX_BARANG);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("-");
-    printf("+");
+    }
+
+    
+    
+
+    gotoxy(table_x, table_y + 3 + MAX_BARANG);
+    printf("==============================================================\n");
+
+   
+    
 }
 
 void optionKasir() {
@@ -733,38 +721,24 @@ void optionKasir() {
     
     // Header
     gotoxy(struk_x, struk_y);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("=");
-    printf("+");
+    printf("=========================== STRUK BELANJA ============================\n");
     
     gotoxy(struk_x, struk_y + 1);
-    printf("|");
-    int header_padding = (table_width - 2 - strlen("STRUK BELANJA")) / 2;
-    for (int i = 0; i < header_padding; i++) printf(" ");
-    printf("STRUK BELANJA");
-    for (int i = 0; i < table_width - 2 - header_padding - strlen("STRUK BELANJA"); i++) printf(" ");
-    printf("|");
-    
-    gotoxy(struk_x, struk_y + 2);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("=");
-    printf("+");
+    printf("----------------------------------------------------------------------\n");
+
     
     // Kolom header
+    gotoxy(struk_x, struk_y + 2);
+    printf("| Nama Barang                     | Qty | Harga       | Subtotal     |");
+    
     gotoxy(struk_x, struk_y + 3);
-    printf("| Nama Barang               | Qty | Harga       | Subtotal     |");
-    
-    gotoxy(struk_x, struk_y + 4);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("-");
-    printf("+");
-    
+    printf("----------------------------------------------------------------------");
     // Data barang
     for (int i = 0; i < jumlah_item; i++) {
         int idx = cariBarang(keranjang[i].kode);
         if (idx != -1) {
-            gotoxy(struk_x, struk_y + 5 + i);
-            printf("| %-24s | %-3d | Rp. %-9.0f | Rp. %-9.0f |",
+            gotoxy(struk_x, struk_y + 4 + i);
+            printf("| %-31s | %-3d | Rp. %-7.0f | Rp. %-8.0f |",
                    daftar_barang[idx].nama,
                    keranjang[i].jumlah,
                    daftar_barang[idx].harga,
@@ -772,19 +746,14 @@ void optionKasir() {
         }
     }
     
-    gotoxy(struk_x, struk_y + 5 + jumlah_item);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("-");
-    printf("+");
-    
+    gotoxy(struk_x, struk_y + 4 + jumlah_item);
+    printf("----------------------------------------------------------------------");
     // Total
-    gotoxy(struk_x, struk_y + 6 + jumlah_item);
-    printf("| Total Harga: %-45.0f |", total_belanja);
+    gotoxy(struk_x, struk_y + 5 + jumlah_item);
+    printf("| Total Harga: %-53.0f |", total_belanja);
     
-    gotoxy(struk_x, struk_y + 7 + jumlah_item);
-    printf("+");
-    for (int i = 0; i < table_width - 2; i++) printf("-");
-    printf("+");
+    gotoxy(struk_x, struk_y + 6 + jumlah_item);
+    printf("----------------------------------------------------------------------");
     
     // Posisi untuk input pembayaran
     int payment_y = struk_y + 8 + jumlah_item;
@@ -1095,13 +1064,13 @@ void optionAuthor() {
     const char* authors[] = {
         "Program by:",
         "NAMA : Jonathan Firnand Firdaus",
-        "NIM  : 672025031",
-        "NAMA : Gesang Utomo",
-        "NIM  : 672025035",
-        "NAMA : Dava Rafael Nugraha",
-        "NIM  : 672025038",
-        "NAMA : Nicholas Karsono",
-        "NIM  : 672025039"
+        "NIM  : 672025031               ",
+        "NAMA : Gesang Utomo            ",
+        "NIM  : 672025035               ",
+        "NAMA : Dava Rafael Nugraha     ",
+        "NIM  : 672025038               ",
+        "NAMA : Nicholas Karsono        ",
+        "NIM  : 672025039               "
     };
     int num_lines = sizeof(authors) / sizeof(authors[0]);
 
